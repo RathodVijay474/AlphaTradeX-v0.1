@@ -52,18 +52,6 @@ from typing import Dict, List, Optional
 #   characters (the original code had box chars, arrows, emoji, etc.) which
 #   CP1252 cannot encode, raising:
 #     UnicodeEncodeError: 'charmap' codec can't encode characters ...
-#
-# Why the previous "fix" (io.TextIOWrapper) was wrong:
-#   1. It was placed AFTER 'import logging', so the logging module had already
-#      captured the original sys.stdout reference.
-#   2. Replacing sys.stdout with a new TextIOWrapper object leaves the
-#      StreamHandler pointing at the OLD object -- no effect.
-#   3. TextIOWrapper(sys.stdout.buffer) raises AttributeError in environments
-#      that have no .buffer (IDLE, pytest capture, PyCharm console).
-#
-# Correct fix: stream.reconfigure() mutates the EXISTING TextIOWrapper
-# in-place.  All existing references (including logging's StreamHandler) stay
-# valid.  Available from Python 3.7+.
 # =============================================================================
 
 os.environ.setdefault("PYTHONUTF8", "1")   # child processes inherit UTF-8
