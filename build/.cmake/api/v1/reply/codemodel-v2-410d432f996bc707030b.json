@@ -1,0 +1,70 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-ebf23305a0fd63917ad6.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.22"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "neural_alpha_execution",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "neural_alpha_engine::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-neural_alpha_engine-Debug-8eb874c65d7e860a11e3.json",
+					"name" : "neural_alpha_engine",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "om_test::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-om_test-Debug-02b57424fbbd5dfbd7bd.json",
+					"name" : "om_test",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "E:/Project_AlgoTradeX/AlphaTradeX v0.1/build",
+		"source" : "E:/Project_AlgoTradeX/AlphaTradeX v0.1/execution"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

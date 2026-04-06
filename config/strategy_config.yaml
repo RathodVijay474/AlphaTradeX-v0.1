@@ -1,0 +1,160 @@
+# ═══════════════════════════════════════════════════════════════════
+# Neural-Alpha Autonomous Quant Desk — System Configuration v1.0
+# ═══════════════════════════════════════════════════════════════════
+
+system:
+  name: "Neural-Alpha HFT v1.0"
+  mode: "paper"          # paper | live | backtest
+  log_level: "INFO"
+
+capital:
+  initial_nav: 1_000_000
+  base_currency: "INR"
+  max_leverage: 3.0
+
+# ───────────────────────────────────────────────────────────────────
+# Alpha Layer
+# ───────────────────────────────────────────────────────────────────
+preprocessing:
+  rsi_period: 14
+  atr_period: 14
+  bb_period: 20
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  vol_window: 20
+  fracdiff_d: 0.40          # fractional differentiation order
+  fracdiff_threshold: 1.0e-4
+  normalise: true
+
+regime:
+  n_states: 3
+  n_iter: 200
+  covariance_type: "full"
+  n_init: 5
+  min_train_bars: 252
+
+ensemble:
+  # Weights per regime: Trending / Range / HighVol
+  weights_trending:
+    timesfm: 0.55
+    prophet: 0.20
+    rsi_mr: 0.10
+    vol_adj: 0.15
+  weights_range:
+    timesfm: 0.20
+    prophet: 0.30
+    rsi_mr: 0.40
+    vol_adj: 0.10
+  weights_highvol:
+    timesfm: 0.10
+    prophet: 0.10
+    rsi_mr: 0.10
+    vol_adj: 0.70
+  timesfm_context_len: 128
+  timesfm_horizon: 5
+  leverage_trending: 1.5
+  leverage_range: 1.0
+  leverage_highvol: 0.3
+
+signal:
+  kelly_fraction: 0.25
+  max_position: 1.0
+  min_fcs_threshold: 0.05
+  vol_target: 0.10
+
+sentiment:
+  block_threshold: 0.30
+  allow_threshold: 0.70
+  smoothing_window: 5
+
+# ───────────────────────────────────────────────────────────────────
+# Backtest & Validation
+# ───────────────────────────────────────────────────────────────────
+backtest:
+  commission_bps: 2.0
+  slippage_bps: 1.0
+  bars_per_year: 252
+  risk_free_rate: 0.05
+
+wfo:
+  n_folds: 5
+  train_frac: 0.70
+  min_train_bars: 252
+  sharpe_min: 0.50
+
+monte_carlo:
+  n_paths: 1000
+  method: "bootstrap"       # bootstrap | parametric | student_t
+  ruin_threshold: -0.50
+  seed: 42
+
+preflight:
+  wfo_sharpe_min: 0.50
+  wfo_max_drawdown: 0.20
+  mc_prob_ruin_ceiling: 0.001
+  mc_sharpe_p5_floor: -0.20
+  adf_pval_threshold: 0.05
+  adf_pass_rate: 0.80
+  arm_on_wfo_fail: true
+  arm_on_mc_fail: true
+
+# ───────────────────────────────────────────────────────────────────
+# Risk Management
+# ───────────────────────────────────────────────────────────────────
+risk:
+  max_drawdown_kill: 0.15       # arm kill-switch at -15% drawdown
+  sharpe_floor: -0.50           # arm if rolling Sharpe < -0.5
+  prob_ruin_ceiling: 0.001      # 0.1% ruin probability ceiling
+  max_highvol_bars: 10          # arm if in HIGH_VOL for 10+ consecutive bars
+  corr_breach_threshold: 0.80   # scale positions if avg corr > 0.80
+  corr_hard_threshold: 0.95
+  corr_min_scale: 0.10
+  mc_reeval_bars: 50
+  sharpe_window: 90
+  cooldown_bars: 20
+
+# ───────────────────────────────────────────────────────────────────
+# C++ Execution Engine
+# ───────────────────────────────────────────────────────────────────
+execution:
+  dry_run: true                 # set false for live trading
+  spin_sleep_ns: 1000
+  fcs_dead_band: 0.05
+  max_order_qty: 10000
+  leverage_cap: 3.0
+  shm_signals_path: "/dev/shm/neural_alpha_signals"
+  shm_killswitch_path: "/dev/shm/neural_alpha_killswitch"
+
+# ───────────────────────────────────────────────────────────────────
+# Continuous Learning
+# ───────────────────────────────────────────────────────────────────
+learning:
+  learning_rate: 0.05
+  weight_smoothing: 0.10
+  min_weight: 0.02
+  max_weight: 0.75
+  ph_lambda: 0.05              # Page-Hinkley sensitivity
+  ph_alpha: 0.005
+  drift_window: 60
+  hmm_refit_min_bars: 252
+  prophet_warm_start_bars: 60
+  max_checkpoints: 30
+
+# ───────────────────────────────────────────────────────────────────
+# IPC
+# ───────────────────────────────────────────────────────────────────
+ipc:
+  ring_capacity: 1024
+  signal_size_bytes: 68
+  shm_path: "/dev/shm/neural_alpha_signals"
+
+# ───────────────────────────────────────────────────────────────────
+# Paths
+# ───────────────────────────────────────────────────────────────────
+paths:
+  logs_dir: "logs"
+  outputs_dir: "outputs"
+  checkpoints_dir: "outputs/checkpoints"
+  model_weights: "outputs/model_weights.json"
+  hmm_model: "outputs/regime_classifier.pkl"

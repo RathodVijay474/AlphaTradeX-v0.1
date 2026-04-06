@@ -1,0 +1,26 @@
+[
+{
+  "directory": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/neural_alpha_engine.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -fno-rtti -fno-exceptions -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles\\neural_alpha_engine.dir\\neural_alpha_engine.cpp.obj -c \"E:\\Project_AlgoTradeX\\AlphaTradeX v0.1\\execution\\neural_alpha_engine.cpp\"",
+  "file": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/execution/neural_alpha_engine.cpp",
+  "output": "CMakeFiles/neural_alpha_engine.dir/neural_alpha_engine.cpp.obj"
+},
+{
+  "directory": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/neural_alpha_engine.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -fno-rtti -fno-exceptions -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles\\neural_alpha_engine.dir\\order_manager.cpp.obj -c \"E:\\Project_AlgoTradeX\\AlphaTradeX v0.1\\execution\\order_manager.cpp\"",
+  "file": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/execution/order_manager.cpp",
+  "output": "CMakeFiles/neural_alpha_engine.dir/order_manager.cpp.obj"
+},
+{
+  "directory": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/neural_alpha_engine.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -fno-rtti -fno-exceptions -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles\\neural_alpha_engine.dir\\signal_processor.cpp.obj -c \"E:\\Project_AlgoTradeX\\AlphaTradeX v0.1\\execution\\signal_processor.cpp\"",
+  "file": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/execution/signal_processor.cpp",
+  "output": "CMakeFiles/neural_alpha_engine.dir/signal_processor.cpp.obj"
+},
+{
+  "directory": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DTEST @CMakeFiles/om_test.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -fno-rtti -fno-exceptions -O2 -g -o CMakeFiles\\om_test.dir\\order_manager.cpp.obj -c \"E:\\Project_AlgoTradeX\\AlphaTradeX v0.1\\execution\\order_manager.cpp\"",
+  "file": "E:/Project_AlgoTradeX/AlphaTradeX v0.1/execution/order_manager.cpp",
+  "output": "CMakeFiles/om_test.dir/order_manager.cpp.obj"
+}
+]

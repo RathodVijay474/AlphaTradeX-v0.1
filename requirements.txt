@@ -1,0 +1,12 @@
+# Neural-Alpha HFT System — Python Dependencies
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.3
+hmmlearn>=0.3
+statsmodels>=0.14
+pyyaml>=6.0
+
+# Optional — for real model inference
+timesfm        # Google TimesFM 2.5 (GPU required)
+prophet>=1.1        # Meta Prophet
+torch>=2.0          # PyTorch (TimesFM backend)
